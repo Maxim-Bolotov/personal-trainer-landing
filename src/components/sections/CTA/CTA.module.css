@@ -55,6 +55,25 @@
   max-width: 440px;
 }
 
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-style: normal;
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.contactLink {
+  color: var(--color-text-primary);
+  transition: color var(--transition-fast);
+}
+
+.contactLink:hover {
+  color: var(--color-accent);
+}
+
 /* Контента меньше экрана — не растягиваем секцию на весь экран
    (иначе пустой промежуток сверху/снизу, особенно заметный на стыке
    с предыдущей короткой секцией, например FAQ). */

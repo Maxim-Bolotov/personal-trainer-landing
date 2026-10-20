@@ -2,6 +2,7 @@ import Container from '../../ui/Container';
 import Button from '../../ui/Button';
 import { useScrollReveal } from '../../../hooks/useScrollReveal';
 import { useBookingModal } from '../../../hooks/useBookingModal';
+import { contactInfo } from '../../../data/contact';
 import reveal from '../../../styles/scrollReveal.module.css';
 import styles from './CTA.module.css';
 
@@ -43,6 +44,17 @@ function CTA() {
             Запишитесь на бесплатную вводную консультацию — обсудим цели, текущий уровень
             подготовки и подберём программу, которая приведёт к результату.
           </p>
+          <address className={styles.contacts}>
+            {contactInfo.map((item) =>
+              item.href ? (
+                <a key={item.id} href={item.href} className={styles.contactLink}>
+                  {item.label}
+                </a>
+              ) : (
+                <span key={item.id}>{item.label}</span>
+              )
+            )}
+          </address>
           <Button
             type="button"
             variant="primary"
