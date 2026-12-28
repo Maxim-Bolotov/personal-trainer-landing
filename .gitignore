@@ -27,5 +27,5 @@ dist-ssr
 .env.local
 .env.*.local
 
-# Local Claude Code / Cursor debug screenshots — not project assets
+# Локальные снимки экрана
 Claude outputs/
