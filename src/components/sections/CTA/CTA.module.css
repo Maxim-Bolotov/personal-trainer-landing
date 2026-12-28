@@ -1,5 +1,5 @@
 .section {
-  padding-block: var(--space-6); /* мобильные/планшет: секция = экран, отступ компактный */
+  padding-block: var(--space-6);
 }
 
 .inner {
@@ -28,7 +28,6 @@
   overflow: hidden;
   aspect-ratio: 4 / 3;
 }
-
 
 .image {
   width: 100%;
@@ -74,9 +73,6 @@
   color: var(--color-accent);
 }
 
-/* Контента меньше экрана — не растягиваем секцию на весь экран
-   (иначе пустой промежуток сверху/снизу, особенно заметный на стыке
-   с предыдущей короткой секцией, например FAQ). */
 @media (max-width: 1024px) {
   .section {
     min-height: auto;
@@ -84,9 +80,6 @@
 }
 
 @media (max-width: 900px) {
-  /* Секция сама становится "карточкой" на весь экран:
-     фон и красное свечение — по краям всей секции-экрана,
-     а не отдельного блока внутри неё. */
   .section {
     position: relative;
     background-color: var(--color-surface);
@@ -135,9 +128,6 @@
   }
 }
 
-/* На десктопе (full-height секции, global.css) вертикальные отступы
- * секции не нужны — высоту и центрирование контента уже даёт
- * main > section { min-height; justify-content: center } */
 @media (min-width: 1025px) {
   .section {
     padding-block: 0;

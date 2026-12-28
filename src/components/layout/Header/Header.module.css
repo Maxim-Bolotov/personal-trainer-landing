@@ -7,15 +7,7 @@
   transition: box-shadow var(--transition-base);
 }
 
-/*
- * Фон и блюр вынесены в псевдоэлемент, а не заданы прямо на .header.
- * Причина: backdrop-filter/filter на элементе создаёт containing block
- * для его position:fixed потомков (см. спецификацию CSS Transforms/Filter
- * Effects). .nav внутри хедера — как раз position:fixed на мобильных, и
- * если бы backdrop-filter висел на .header, мобильное меню "сжималось"
- * бы до размеров хедера вместо экрана, и сквозь него было видно контент
- * страницы. У :before своих fixed-потомков нет, поэтому баг не возникает.
- */
+/* Фильтр на самом хедере ограничил бы область fixed-меню размерами хедера. */
 .header::before {
   content: '';
   position: absolute;
@@ -108,7 +100,6 @@
   transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .nav {
     position: fixed;
@@ -116,10 +107,7 @@
     right: 0;
     top: 76px;
     bottom: 0;
-    /* Ширина явно 100%, а не только left/right:0 — в некоторых мобильных
-       WebView (например, встроенный браузер Telegram) position:fixed
-       вместе с transform на этом же элементе считает ширину неверно,
-       из-за чего вся страница "уезжает" по горизонтали. */
+    /* Явная ширина предотвращает горизонтальный сдвиг меню в мобильных WebView. */
     width: 100%;
     max-width: 100vw;
     overflow-x: hidden;

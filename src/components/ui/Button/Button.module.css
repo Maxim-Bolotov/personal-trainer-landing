@@ -18,7 +18,6 @@
   transform: scale(0.97);
 }
 
-/* ---------- Sizes ---------- */
 .sm {
   padding: var(--space-2) var(--space-4);
   font-size: var(--fs-body-sm);
@@ -34,7 +33,6 @@
   font-size: var(--fs-body-lg);
 }
 
-/* ---------- Variants ---------- */
 .primary {
   background-color: var(--color-accent);
   color: var(--color-text-primary);

@@ -1,5 +1,5 @@
 .section {
-  padding-block: var(--space-6); /* мобильные/планшет: секция = экран, отступ компактный */
+  padding-block: var(--space-6);
 }
 
 .carousel {
@@ -61,8 +61,7 @@
   flex: 0 0 100%;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  /* Слайды в треке одной высоты (по самому высокому), контент короче — по центру,
-   * а не растянут рядами по всей высоте карточки */
+
   align-content: center;
   gap: var(--space-8);
   width: 100%;
@@ -124,9 +123,6 @@
   gap: 4px;
 }
 
-/* Фото «до» / «после». Фон снимков — чистый белый, поэтому подложка белая
- * (пока картинка лениво грузится, нет тёмной «дырки»). Фильтры не применяем —
- * результат показываем как есть. */
 .photoFrame {
   position: relative;
   flex: 1 1 0;
@@ -169,7 +165,6 @@
   flex-shrink: 0;
 }
 
-/* Карточка без фото — только слова клиента, по центру */
 .cardTextOnly {
   grid-template-columns: 1fr;
   justify-items: center;
@@ -181,7 +176,6 @@
   text-align: center;
 }
 
-/* Карточка без цитаты — только фото «до / после» и подпись под ними */
 .cardPhotosOnly {
   grid-template-columns: 1fr;
   justify-items: center;
@@ -262,7 +256,6 @@
     display: none;
   }
 
-  /* Всё должно помещаться в один экран: компактные отступы и шрифты */
   .card {
     gap: var(--space-5);
     padding: var(--space-5) var(--space-4);
@@ -286,7 +279,7 @@
     margin-top: var(--space-4);
   }
 
-  /* Фото по 2:3 — режем контейнер 4:3, как и на десктопе, чтобы не обрезать фигуры */
+  /* Два снимка 2:3 помещаются в контейнер 4:3 без обрезки. */
   .imageCol {
     width: 100%;
     max-width: none;
@@ -298,9 +291,6 @@
   }
 }
 
-/* На десктопе (full-height секции, global.css) вертикальные отступы
- * секции не нужны — высоту и центрирование контента уже даёт
- * main > section { min-height; justify-content: center } */
 @media (min-width: 1025px) {
   .section {
     padding-block: 0;

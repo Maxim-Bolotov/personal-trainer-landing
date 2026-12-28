@@ -1,5 +1,5 @@
 .section {
-  padding-block: var(--space-6); /* мобильные/планшет: секция = экран, отступ компактный */
+  padding-block: var(--space-6);
 }
 
 .carousel {
@@ -21,7 +21,6 @@
 .track::-webkit-scrollbar {
   display: none;
 }
-
 
 .card {
   position: relative;
@@ -81,9 +80,13 @@
 }
 
 .price {
+  min-height: calc(var(--fs-h2) * var(--lh-body));
+  display: grid;
+  align-items: center;
   margin-top: var(--space-2);
 }
 
+.priceRequest,
 .priceValue {
   font-family: var(--font-heading);
   font-weight: 800;
@@ -91,7 +94,12 @@
   color: var(--color-accent);
 }
 
+.priceRequest {
+  font-size: clamp(1.375rem, 5vw, 1.875rem);
+}
+
 .pricePeriod {
+  min-height: 1.5em;
   font-size: var(--fs-body-sm);
   color: var(--color-text-secondary);
 }
@@ -142,9 +150,7 @@
     display: none;
   }
 
-  /* Лента вылезает за правый паддинг контейнера до края экрана, слева
-     обрезана по линии контента (чтобы не торчал край предыдущей карточки).
-     Справа видно ~30% следующей: w + gap + 0.3w = ширина трека. */
+  /* Оставляем видимой часть следующей карточки как подсказку для свайпа. */
   .track {
     --track-gap: var(--space-4);
     gap: var(--track-gap);
@@ -179,9 +185,6 @@
   }
 }
 
-/* На десктопе (full-height секции, global.css) вертикальные отступы
- * секции не нужны — высоту и центрирование контента уже даёт
- * main > section { min-height; justify-content: center } */
 @media (min-width: 1025px) {
   .section {
     padding-block: 0;

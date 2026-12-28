@@ -1,4 +1,15 @@
+.overlay::backdrop {
+  background: transparent;
+}
+
 .overlay {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  color: inherit;
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
@@ -19,10 +30,7 @@
   flex-direction: column;
   width: 100%;
   max-width: 520px;
-  /* Фиксированная высота (не max-height) — чтобы модалка не меняла размер
-   * между шагами разной длины: иначе она пере-центрируется по вертикали
-   * в оверлее и крестик закрытия визуально «едет» по экрану. Если контент
-   * шага всё же не помещается — скроллится .body, а не вся модалка. */
+  /* Фиксированная высота удерживает кнопку закрытия на месте при смене шага. */
   height: min(700px, 90vh);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -81,7 +89,6 @@
   min-height: 0;
 }
 
-/* ---------- Индикатор шагов ---------- */
 .indicator {
   display: flex;
   flex-direction: column;
@@ -142,22 +149,12 @@
   min-height: 0;
 }
 
-/* Реальный скролл — на внутренней обёртке, а не на .body самом. Так
- * .generalError (position: absolute, вынесена НАД контентом) может лежать
- * прямо в .body и не обрезаться overflow — см. комментарий в BookingModal.jsx. */
 .bodyScroll {
   height: 100%;
   overflow-y: auto;
 }
 
-/* Общая ошибка шага 3 («заполните хотя бы один способ связи») — плавает
- * над полями, не занимая места в потоке и не сдвигая их. */
 .generalError {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  margin-bottom: var(--space-3);
   padding: var(--space-3) var(--space-4);
   background-color: rgba(255, 35, 50, 0.1);
   border: 1px solid var(--color-accent);
@@ -177,7 +174,6 @@
   margin-left: auto;
 }
 
-/* ---------- Спиннер / благодарность ---------- */
 .stateBlock {
   flex: 1 1 auto;
   min-height: 0;
